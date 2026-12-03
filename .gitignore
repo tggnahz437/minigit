@@ -1,0 +1,12 @@
+# Build artifacts
+/minigit
+/bin/
+/dist/
+*.test
+coverage.out
+
+# MiniGit runtime repositories
+.minigit/
+
+# Operating system files
+.DS_Store
