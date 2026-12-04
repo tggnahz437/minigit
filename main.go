@@ -1,9 +1,15 @@
 package main
 
 import (
-	"fmt"
+	"os"
+
+	"github.com/tggnahz437/minigit/internal/cmd/root"
 )
 
 func main() {
-	fmt.Println("MiniGit")
+	rootCmd := root.New()
+
+	if err := rootCmd.Execute(); err != nil {
+		os.Exit(1)
+	}
 }
