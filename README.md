@@ -10,22 +10,69 @@ The Project explores the internal mechanism of distributed version control syste
 - Explore branching, merging, and repository synchronization.
 - Apply modular software design and testing practices in Go.
 
-## Project Status
+## Build
 
-MiniGit is currently in early development. It is not intended to replace Git or manage production repositories.
+Build MiniGit from the project root:
 
-The project aims to reproduce selected Git mechanisms while simplifying certain storage formats and behaviors for educational purposes.
-
-## Local Setup
-
-Clone the repository and build the application:
-
-```go build .```
-
-Run the application:
-
-```./minigit```
-
+```bash
+make build
+```
 Alternatively:
 
-```go run .```
+```bash
+go build -o minigit
+```
+
+## Usage
+
+Display available commands
+
+```bash
+./minigit --help
+```
+
+Display current version:
+
+```bash
+./minigit version
+```
+
+Display only the version number:
+
+```bash
+./minigit version --short
+./minight version -s
+```
+
+## Development
+
+Run the automated test suite:
+
+```bash
+make test
+```
+
+Format the source code:
+
+```bash
+make fmt
+```
+
+Run static analysis, tests, and compilation:
+
+```bash
+make check
+```
+
+Generate a test coverage report:
+
+```bash
+make coverage
+go tool cover -html=coverage.out
+```
+
+## Project Status
+
+MiniGit is currently in early development. The CLI foundation, automated testing, and build infrastructure are implemented.
+
+Core version control functionality, including repository initialization, object storage, staging, commits, and reference management, has not yet been implemented.

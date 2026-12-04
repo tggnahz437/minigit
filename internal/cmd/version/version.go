@@ -43,6 +43,6 @@ func (o *options) Run(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
-	_, err := fmt.Fprintln(cmd.OutOrStdout(), "minigit:", versionNumber)
+	_, err := fmt.Fprintln(cmd.OutOrStdout(), "minigit", versionNumber)
 	return err
 }
