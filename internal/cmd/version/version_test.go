@@ -25,12 +25,27 @@ func TestVersion(t *testing.T) {
 		},
 		{
 			name: "short longhand",
-			args: []string{"-s"},
+			args: []string{"--short"},
 			want: "v0.1.0\n",
 		},
 		{
 			name:    "invalid flag",
 			args:    []string{"--invalid"},
+			wantErr: true,
+		},
+		{
+			name: "explicit true",
+			args: []string{"--short=true"},
+			want: "v0.1.0\n",
+		},
+		{
+			name: "explicit false",
+			args: []string{"--short=false"},
+			want: "minigit v0.1.0\n",
+		},
+		{
+			name:    "unexpected argument",
+			args:    []string{"hello"},
 			wantErr: true,
 		},
 	}
